@@ -38,8 +38,10 @@ link or make the file public until a date.
 
 - `GET|POST /api/method/frappe_s3_attachment.controller.get_temporary_url?file=<File name>`
   returns `{"url": …, "expires_in": <seconds>}`: a presigned S3 link that shows the
-  file inline in the browser. It lives for "Signed URL expiry time" and needs the same
-  read access as a private file's download link.
+  file inline in the browser. It lives for "Signed URL expiry time" and follows core's
+  rule for downloading a private file: Administrator, the file's owner, a user it is
+  shared with, or anyone who can read the document it is attached to, with or without
+  read access to File.
 - `GET|POST /api/method/frappe_s3_attachment.controller.get_attachments?doctype=<DocType>&name=<name>`
   returns the document's S3 files, oldest first, to anyone who can read the document:
   `[{"name", "file_name", "file_type", "is_private", "file_url", "public_until",
